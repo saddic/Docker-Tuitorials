@@ -1,0 +1,13 @@
+# pull base image for mysql
+FROM mysql:8.0
+
+# set environment variables for mysql
+ENV MYSQL_ROOT_PASSWORD=rootpassword
+ENV MYSQL_DATABASE=mydatabase
+
+# copy the SQL script to initialize the database
+COPY init.sql /docker-entrypoint-initdb.d/
+
+# expose the default MySQL port
+EXPOSE 3306
+
